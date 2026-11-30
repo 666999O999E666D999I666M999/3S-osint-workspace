@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S3 Evidence — OSINT Workspace</title>
+<style>
+:root{
+ --bg:#080808;--surface:#111;--surface2:#181818;--surface3:#202020;
+ --line:#303030;--line2:#444;--text:#f4f4f4;--muted:#a1a1a1;
+ --soft:#d4d4d4;--accent:#fff;--danger:#ff6868;--shadow:0 18px 60px #000b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:252px minmax(0,1fr)}
+.sidebar{background:#0d0d0d;border-right:1px solid var(--line);padding:20px 15px;display:flex;flex-direction:column;gap:22px}
+.logo{display:flex;align-items:center;gap:11px;padding:3px 5px 17px;border-bottom:1px solid var(--line)}
+.logo-mark{width:35px;height:35px;border:1px solid #eee;border-radius:9px;display:grid;place-items:center;font-weight:900;letter-spacing:-2px}
+.logo-name{font-weight:850;letter-spacing:.13em;font-size:14px}
+.logo-sub{font-size:10px;color:var(--muted);letter-spacing:.17em}
+.side-label{font-size:10px;color:#777;letter-spacing:.16em;text-transform:uppercase;margin:0 0 9px 8px}
+.nav{display:grid;gap:5px}
+.nav button{border:0;background:transparent;color:#aaa;text-align:left;padding:10px 11px;border-radius:7px;display:flex;align-items:center;gap:10px}
+.nav button.active,.nav button:hover{background:#222;color:white}
+.nav .ico{width:18px;text-align:center;color:#ddd}
+.side-note{margin-top:auto;border:1px solid var(--line);border-radius:9px;padding:12px;color:#999;font-size:11px}
+.side-note strong{color:#eee;display:block;margin-bottom:4px}
+.main{min-width:0}
+.topbar{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;background:#0b0b0b;position:sticky;top:0;z-index:5}
+.crumb{color:#888;font-size:12px}.crumb b{color:#eee;font-weight:600}
+.top-actions{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--line2);background:#171717;color:#eee;padding:9px 13px;border-radius:7px;transition:.15s}
+.btn:hover{background:#292929;border-color:#777}
+.btn.primary{background:#f3f3f3;color:#080808;border-color:#f3f3f3;font-weight:700}
+.btn.primary:hover{background:#d5d5d5}
+.btn.ghost{background:transparent}
+.btn.danger{color:#ff9b9b}
+.content{padding:27px;max-width:1600px;margin:auto}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:23px}
+.eyebrow{color:#888;font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:7px}
+h1{font-size:25px;line-height:1.2;margin:0;letter-spacing:-.04em}
+.sub{color:#929292;margin:7px 0 0;font-size:13px}
+.stats{display:flex;gap:9px;flex-wrap:wrap}
+.stat{border:1px solid var(--line);background:#101010;padding:9px 13px;border-radius:8px;min-width:95px}
+.stat strong{display:block;font-size:18px}.stat span{color:#888;font-size:10px;text-transform:uppercase;letter-spacing:.1em}
+.toolbar{display:flex;align-items:center;gap:9px;margin-bottom:15px;flex-wrap:wrap}
+.search{position:relative;flex:1;min-width:190px}
+.search input{width:100%;padding:10px 12px 10px 36px;background:#111;border:1px solid var(--line);border-radius:7px;color:white;outline:none}
+.search:before{content:"⌕";position:absolute;left:13px;top:5px;font-size:22px;color:#888}
+select,.field input,.field textarea,.field select{background:#101010;color:#eee;border:1px solid #393939;border-radius:7px;padding:10px;width:100%;outline:none}
+select:focus,.field input:focus,.field textarea:focus{border-color:#aaa}
+.toolbar select{width:auto;min-width:135px;padding:10px}
+.board-shell{border:1px solid var(--line);border-radius:10px;background:#0d0d0d;overflow:hidden}
+.board-head{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;border-bottom:1px solid var(--line);gap:12px}
+.board-head-title{font-weight:650;font-size:12px}.board-head small{color:#777}
+.board-tools{display:flex;gap:7px;align-items:center}
+.board-wrap{height:min(68vh,760px);min-height:480px;position:relative;overflow:auto;background-color:#0b0b0b;background-image:radial-gradient(#343434 1px,transparent 1px);background-size:22px 22px}
+#board{position:relative;width:2200px;height:1500px;transform-origin:top left}
+#links{position:absolute;inset:0;width:2200px;height:1500px;pointer-events:none;overflow:visible}
+.evidence-card{position:absolute;width:235px;background:#151515;border:1px solid #444;border-radius:9px;box-shadow:0 8px 25px #0009;overflow:visible}
+.evidence-card.selected{border-color:#eee;box-shadow:0 0 0 1px #eee,0 10px 35px #000}
+.card-top{padding:10px 11px;border-bottom:1px solid #383838;display:flex;gap:8px;align-items:flex-start;cursor:grab}
+.card-top:active{cursor:grabbing}
+.type-icon{width:27px;height:27px;flex:none;border:1px solid #555;border-radius:6px;display:grid;place-items:center;color:#eee;font-size:12px}
+.card-heading{min-width:0;flex:1}
+.card-type{font-size:9px;color:#888;letter-spacing:.13em;text-transform:uppercase}
+.card-title{font-size:12px;font-weight:700;overflow-wrap:anywhere;margin-top:2px}
+.card-menu{display:flex;gap:3px}
+.icon-btn{background:transparent;border:0;color:#888;padding:3px 5px;border-radius:4px}
+.icon-btn:hover{background:#303030;color:white}
+.card-content{padding:10px 11px}
+.card-image{width:100%;height:105px;object-fit:cover;border-radius:5px;margin-bottom:8px;background:#080808;border:1px solid #333}
+.card-desc{color:#bbb;font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:85px;overflow:hidden}
+.card-url{display:block;color:#eee;font-size:10px;margin-top:8px;overflow-wrap:anywhere;text-decoration:none}
+.card-url:hover{text-decoration:underline}
+.card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:7px;border-top:1px solid #303030;color:#777;font-size:9px}
+.pin{position:absolute;width:8px;height:8px;border-radius:50%;background:#eee;left:calc(50% - 4px);bottom:-5px;border:1px solid #111}
+.connection{stroke:#ddd;stroke-width:1.7;fill:none;stroke-dasharray:5 4}
+.connection-label{fill:#fff;font-size:11px;paint-order:stroke;stroke:#0b0b0b;stroke-width:4px;stroke-linejoin:round}
+.empty{position:sticky;top:150px;margin:120px auto;width:min(390px,90%);text-align:center;color:#777;pointer-events:none}
+.empty strong{display:block;color:#ddd;font-size:15px;margin-bottom:5px}
+.empty .empty-icon{font-size:27px;color:#bbb;margin-bottom:9px}
+.hidden{display:none!important}
+.modal-backdrop{position:fixed;inset:0;background:#000c;z-index:20;display:grid;place-items:center;padding:18px}
+.modal{width:min(620px,100%);max-height:92vh;overflow:auto;background:#111;border:1px solid #555;border-radius:12px;box-shadow:var(--shadow)}
+.modal-head{padding:17px 19px;border-bottom:1px solid #333;display:flex;justify-content:space-between;align-items:center}
+.modal-head h2{margin:0;font-size:16px}.modal-head p{margin:3px 0 0;color:#888;font-size:11px}
+.modal-body{padding:18px 19px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}
+.field{margin-bottom:13px}.field.full{grid-column:1/-1}
+.field label{display:block;color:#aaa;font-size:11px;margin-bottom:6px}
+.field textarea{min-height:95px;resize:vertical}
+.field input[type=file]{padding:8px;font-size:11px}
+.modal-foot{display:flex;justify-content:space-between;gap:9px;padding:13px 19px;border-top:1px solid #333}
+.modal-foot-right{display:flex;gap:8px}
+.help{font-size:10px;color:#777;margin-top:5px}
+.toast{position:fixed;bottom:18px;right:18px;background:#eee;color:#080808;padding:10px 15px;border-radius:7px;z-index:40;box-shadow:var(--shadow);font-size:12px}
+.connect-banner{background:#eee;color:#111;padding:9px 14px;border-radius:7px;font-size:11px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.connect-banner button{background:#111;color:white;border:0;border-radius:5px;padding:5px 9px}
+@media(max-width:900px){.app{grid-template-columns:205px 1fr}.content{padding:20px}.stats{display:none}}
+@media(max-width:650px){.app{display:block}.sidebar{display:none}.topbar{padding:0 13px}.content{padding:16px}.page-head{align-items:flex-start;flex-direction:column}.topbar .crumb{display:none}.board-wrap{height:65vh}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.top-actions .btn{padding:8px;font-size:11px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="sidebar">
+  <div class="logo"><div class="logo-mark">S3</div><div><div class="logo-name">S3 EVIDENCE</div><div class="logo-sub">OSINT WORKSPACE</div></div></div>
+  <div><div class="side-label">Workspace</div><nav class="nav">
+   <button class="active" id="navBoard"><span class="ico">▦</span> Mural de evidências</button>
+   <button id="navConnections"><span class="ico">⌁</span> Conexões</button>
+  </nav></div>
+  <div><div class="side-label">Ferramentas</div><nav class="nav">
+   <button id="sideAdd"><span class="ico">＋</span> Adicionar evidência</button>
+   <button id="sideSave"><span class="ico">↓</span> Exportar investigação</button>
+   <button id="sideLoad"><span class="ico">↑</span> Importar investigação</button>
+  </nav></div>
+  <div class="side-note"><strong>Área de trabalho local</strong>Os dados ficam no seu navegador. Exporte um arquivo JSON para criar um backup e importar depois.</div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><div class="crumb">Workspace <span> / </span> <b>Investigation board</b></div><div class="top-actions">
+   <button class="btn" id="importBtn">Importar</button><button class="btn" id="exportBtn">Exportar JSON</button><button class="btn primary" id="addBtn">＋ Nova evidência</button>
+   <input type="file" id="loadFile" accept=".json,application/json" class="hidden">
+  </div></header>
+  <section class="content">
+   <div class="page-head"><div><div class="eyebrow">OSINT / Evidence management</div><h1>Mural de evidências</h1><p class="sub">Organize fontes, anotações e relações em um só espaço.</p></div>
+    <div class="stats"><div class="stat"><strong id="countCards">0</strong><span>Itens</span></div><div class="stat"><strong id="countLinks">0</strong><span>Conexões</span></div></div>
+   </div>
+   <div id="connectBanner" class="connect-banner hidden"><span><b>Modo conexão ativo.</b> Selecione dois cartões no mural para relacioná-los.</span><button id="stopConnect">Sair do modo</button></div>
+   <div class="toolbar">
+    <div class="search"><input id="searchInput" placeholder="Pesquisar por nome, tipo ou anotação..."></div>
+    <select id="typeFilter"><option value="">Todos os tipos</option><option value="Pessoa">Pessoa</option><option value="Organização">Organização</option><option value="Website">Website / Domínio</option><option value="Documento">Documento</option><option value="Mídia">Imagem / Mídia</option><option value="Local">Local público</option><option value="Outro">Outro</option></select>
+    <button class="btn" id="connectBtn">⌁ Criar conexão</button>
+   </div>
+   <div class="board-shell">
+    <div class="board-head"><div><div class="board-head-title">CANVAS DE INVESTIGAÇÃO</div><small>Arraste os cartões para organizar o mural</small></div><div class="board-tools"><button class="btn" id="fitBtn">Centralizar</button></div></div>
+    <div class="board-wrap" id="boardWrap"><div id="board"><svg id="links"></svg><div class="empty" id="emptyState"><div class="empty-icon">▤</div><strong>Nenhuma evidência adicionada</strong>Comece adicionando uma fonte, documento ou item de pesquisa.</div></div></div>
+   </div>
+  </section>
+ </main>
+</div>
+
+<!-- Modal único para adicionar e editar: abre sempre em uma janela separada. -->
+<div class="modal-backdrop hidden" id="editModal">
+ <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-head"><div><h2 id="modalTitle">Nova evidência</h2><p>Preencha os detalhes do item que deseja registrar.</p></div><button class="icon-btn" id="closeModal" aria-label="Fechar">✕</button></div>
+  <form id="evidenceForm">
+   <div class="modal-body"><input type="hidden" id="itemId">
+    <div class="form-grid">
+     <div class="field"><label for="itemType">Tipo de evidência</label><select id="itemType"><option>Pessoa</option><option>Organização</option><option>Website</option><option>Documento</option><option>Mídia</option><option>Local</option><option>Outro</option></select></div>
+     <div class="field"><label for="itemTitle">Nome / título *</label><input id="itemTitle" maxlength="120" placeholder="Ex.: Relatório público" required></div>
+     <div class="field full"><label for="itemUrl">URL da fonte pública</label><input id="itemUrl" type="url" placeholder="https://..."><div class="help">Prefira links para páginas públicas e documentos verificáveis.</div></div>
+     <div class="field full"><label for="itemImageUrl">Imagem por URL (opcional)</label><input id="itemImageUrl" type="url" placeholder="https://..."></div>
+     <div class="field full"><label for="itemImageFile">Ou carregar imagem</label><input id="itemImageFile" type="file" accept="image/*"><div class="help">Máximo de 3 MB. Imagens ficam incorporadas ao arquivo exportado.</div></div>
+     <div class="field full"><label for="itemNotes">Anotações / contexto</label><textarea id="itemNotes" maxlength="4000" placeholder="Descreva o que a fonte mostra, data de consulta e observações relevantes..."></textarea></div>
+    </div>
+   </div>
+   <div class="modal-foot"><button type="button" class="btn danger hidden" id="deleteFromModal">Excluir item</button><div class="modal-foot-right"><button type="button" class="btn" id="cancelModal">Cancelar</button><button type="submit" class="btn primary">Salvar evidência</button></div></div>
+  </form>
+ </div>
+</div>
+
+<div class="modal-backdrop hidden" id="relationModal">
+ <div class="modal" style="width:min(430px,100%)">
+  <div class="modal-head"><div><h2>Nomear conexão</h2><p>Descreva a relação observada entre os itens.</p></div><button class="icon-btn" id="closeRelation">✕</button></div>
+  <div class="modal-body">
+   <div class="field"><label for="relationLabel">Rótulo da conexão</label><input id="relationLabel" maxlength="80" placeholder="Ex.: citado na mesma publicação"></div>
+   <div class="help">Registre apenas relações sustentadas por fontes; uma conexão visual não comprova, por si só, uma relação factual.</div>
+  </div>
+  <div class="modal-foot"><span></span><div class="modal-foot-right"><button class="btn" id="cancelRelation">Cancelar</button><button class="btn primary" id="saveRelation">Criar conexão</button></div></div>
+ </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+(() => {
+ const $=id=>document.getElementById(id);
+ const board=$('board'), svg=$('links');
+ let items=[],relations=[],selectedId=null,connectMode=false,connectPick=[],imageDraft=null,toastTimer;
+ const uid=()=> 's3_'+Math.random().toString(36).slice(2,10);
+ const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const getItem=id=>items.find(x=>x.id===id);
+ const iconFor=t=>({'Pessoa':'◉','Organização':'▦','Website':'◎','Documento':'▤','Mídia':'▧','Local':'⌖','Outro':'◇'}[t]||'◇');
+ function notify(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),2600);}
+ function updateStats(){$('countCards').textContent=items.length;$('countLinks').textContent=relations.length;}
+ function openModal(id=null){
+  $('evidenceForm').reset();$('itemId').value='';imageDraft=null;$('itemImageFile').value='';
+  $('modalTitle').textContent=id?'Editar evidência':'Nova evidência';
+  $('deleteFromModal').classList.toggle('hidden',!id);
+  if(id){const x=getItem(id);if(!x)return;$('itemId').value=x.id;$('itemType').value=x.type;$('itemTitle').value=x.title;$('itemUrl').value=x.url||'';$('itemImageUrl').value=x.image&&!x.image.startsWith('data:')?x.image:'';$('itemNotes').value=x.notes||'';imageDraft=x.image?.startsWith('data:')?x.image:null;}
+  $('editModal').classList.remove('hidden');setTimeout(()=>$('itemTitle').focus(),50);
+ }
+ function closeModal(){$('editModal').classList.add('hidden');}
+ function addOrUpdate(data){const old=getItem(data.id);if(old)items=items.map(x=>x.id===data.id?{...old,...data}:x);else items.push(data);render();selectedId=data.id;notify(old?'Evidência atualizada.':'Evidência adicionada.');}
+ $('evidenceForm').addEventListener('submit',e=>{
+  e.preventDefault();const id=$('itemId').value||uid(),old=getItem(id),file=$('itemImageFile').files[0];
+  const finish=image=>{addOrUpdate({id,type:$('itemType').value,title:$('itemTitle').value.trim(),url:$('itemUrl').value.trim(),image:image||'',notes:$('itemNotes').value.trim(),x:old?.x??(55+(items.length%5)*265),y:old?.y??(55+Math.floor(items.length/5)*235),createdAt:old?.createdAt||new Date().toISOString()});closeModal();};
+  if(file){if(file.size>3*1024*1024){notify('Imagem acima do limite de 3 MB.');return;}const r=new FileReader();r.onload=()=>finish(r.result);r.readAsDataURL(file);}
+  else finish($('itemImageUrl').value.trim()||imageDraft||old?.image||'');
+ });
+ function deleteItem(id){if(!confirm('Excluir esta evidência e as conexões associadas?'))return;items=items.filter(x=>x.id!==id);relations=relations.filter(r=>r.from!==id&&r.to!==id);if(selectedId===id)selectedId=null;closeModal();render();notify('Evidência excluída.');}
+ $('deleteFromModal').onclick=()=>deleteItem($('itemId').value);
+ $('addBtn').onclick=$('sideAdd').onclick=()=>openModal();
+ $('closeModal').onclick=$('cancelModal').onclick=closeModal;
+ $('editModal').addEventListener('click',e=>{if(e.target===$('editModal'))closeModal();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();$('relationModal').classList.add('hidden');}});
+ function render(){
+  board.querySelectorAll('.evidence-card').forEach(n=>n.remove());
+  const query=$('searchInput').value.toLowerCase(),type=$('typeFilter').value;
+  const visible=items.filter(x=>(!type||x.type===type)&&(!query||[x.title,x.type,x.notes,x.url].join(' ').toLowerCase().includes(query)));
+  $('emptyState').classList.toggle('hidden',items.length>0);
+  visible.forEach(x=>{
+   const el=document.createElement('article');el.className='evidence-card'+(selectedId===x.id?' selected':'');el.dataset.id=x.id;el.style.left=x.x+'px';el.style.top=x.y+'px';
+   const img=x.image?`<img class="card-image" src="${escapeHTML(x.image)}" alt="Imagem anexada">`:'';
+   const url=x.url?`<a class="card-url" href="${escapeHTML(x.url)}" target="_blank" rel="noopener noreferrer">↗ Abrir fonte pública</a>`:'';
+   el.innerHTML=`<div class="card-top"><div class="type-icon">${iconFor(x.type)}</div><div class="card-heading"><div class="card-type">${escapeHTML(x.type)}</div><div class="card-title">${escapeHTML(x.title)}</div></div><div class="card-menu"><button class="icon-btn edit" title="Editar">✎</button><button class="icon-btn remove" title="Excluir">×</button></div></div><div class="card-content">${img}<div class="card-desc">${escapeHTML(x.notes||'Sem anotações.')}</div>${url}<div class="card-footer"><span>S3 / EVIDENCE</span><span>ITEM</span></div></div><span class="pin"></span>`;
+   el.querySelector('.edit').onclick=e=>{e.stopPropagation();openModal(x.id);};
+   el.querySelector('.remove').onclick=e=>{e.stopPropagation();deleteItem(x.id);};
+   el.addEventListener('pointerdown',e=>{
+    if(e.target.closest('button')||e.target.closest('a'))return;
+    if(connectMode)return;
+    if(e.target.closest('.card-top')){const rect=$('boardWrap').getBoundingClientRect();const sx=e.clientX-rect.left+$('boardWrap').scrollLeft,sy=e.clientY-rect.top+$('boardWrap').scrollTop;drag={id:x.id,dx:sx-x.x,dy:sy-x.y};el.setPointerCapture(e.pointerId);}
+    selectedId=x.id;board.querySelectorAll('.evidence-card').forEach(n=>n.classList.toggle('selected',n.dataset.id===x.id));
+   });
+   el.addEventListener('pointermove',e=>{if(!drag||drag.id!==x.id)return;const rect=$('boardWrap').getBoundingClientRect();x.x=Math.max(0,e.clientX-rect.left+$('boardWrap').scrollLeft-drag.dx);x.y=Math.max(0,e.clientY-rect.top+$('boardWrap').scrollTop-drag.dy);el.style.left=x.x+'px';el.style.top=x.y+'px';drawRelations();});
+   el.addEventListener('pointerup',()=>{if(drag?.id===x.id)drag=null;});
+   el.addEventListener('click',()=>{if(connectMode){if(!connectPick.includes(x.id)&&connectPick.length<2)connectPick.push(x.id);selectedId=x.id;el.classList.add('selected');if(connectPick.length===2)openRelationModal();}});
+   board.appendChild(el);
+  });
+  drawRelations();updateStats();
+ }
+ let drag=null;
+ function drawRelations(){
+  svg.innerHTML='';const ns='http://www.w3.org/2000/svg';
+  relations.forEach(r=>{const a=getItem(r.from),b=getItem(r.to);if(!a||!b)return;const x1=a.x+117,y1=a.y+165,x2=b.x+117,y2=b.y+165,mx=(x1+x2)/2,my=(y1+y2)/2;
+   const p=document.createElementNS(ns,'path');p.setAttribute('d',`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`);p.setAttribute('class','connection');svg.appendChild(p);
+   const t=document.createElementNS(ns,'text');t.setAttribute('x',mx);t.setAttribute('y',my-8);t.setAttribute('text-anchor','middle');t.setAttribute('class','connection-label');t.textContent=r.label;svg.appendChild(t);
+  });
+ }
+ function setConnect(on){connectMode=on;connectPick=[];$('connectBanner').classList.toggle('hidden',!on);$('connectBtn').textContent=on?'⌁ Selecione dois cartões':'⌁ Criar conexão';notify(on?'Clique em dois cartões para conectá-los.':'Modo conexão encerrado.');}
+ $('connectBtn').onclick=()=>setConnect(!connectMode);$('stopConnect').onclick=()=>setConnect(false);
+ function openRelationModal(){$('relationLabel').value='';$('relationModal').classList.remove('hidden');$('relationLabel').focus();}
+ function closeRelation(){ $('relationModal').classList.add('hidden');setConnect(false);}
+ $('closeRelation').onclick=$('cancelRelation').onclick=closeRelation;
+ $('saveRelation').onclick=()=>{if(connectPick.length!==2)return;relations.push({id:uid(),from:connectPick[0],to:connectPick[1],label:$('relationLabel').value.trim()||'relacionado'});$('relationModal').classList.add('hidden');setConnect(false);render();notify('Conexão criada.');};
+ $('searchInput').oninput=render;$('typeFilter').onchange=render;
+ function exportData(){const data={format:'s3-evidence',version:1,exportedAt:new Date().toISOString(),items,relations};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='s3-evidence-investigacao.json';a.click();URL.revokeObjectURL(u);notify('Investigação exportada em JSON.');}
+ $('exportBtn').onclick=$('sideSave').onclick=exportData;
+ $('importBtn').onclick=$('sideLoad').onclick=()=>$('loadFile').click();
+ $('loadFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(d.format!=='s3-evidence'||!Array.isArray(d.items)||!Array.isArray(d.relations))throw Error('Arquivo não reconhecido.');const ids=new Set(d.items.map(x=>x.id));if(!d.items.every(x=>typeof x.id==='string'&&typeof x.title==='string'&&Number.isFinite(x.x)&&Number.isFinite(x.y))||!d.relations.every(r=>ids.has(r.from)&&ids.has(r.to)))throw Error('Estrutura do arquivo inválida.');items=d.items;relations=d.relations;selectedId=null;setConnect(false);render();notify('Investigação importada.');}catch(err){notify('Falha ao importar: '+err.message);}e.target.value='';};reader.readAsText(f);};
+ $('fitBtn').onclick=()=>{$('boardWrap').scrollTo({left:0,top:0,behavior:'smooth'});};
+ $('navConnections').onclick=()=>{setConnect(true);};
+ $('navBoard').onclick=()=>setConnect(false);
+ render();
+})();
+</script>
+</body>
+</html>
