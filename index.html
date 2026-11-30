@@ -57,9 +57,16 @@ select:focus,.field input:focus,.field textarea:focus{border-color:#aaa}
 .board-head-title{font-weight:650;font-size:12px}.board-head small{color:#777}
 .board-tools{display:flex;gap:7px;align-items:center}
 .board-wrap{height:min(68vh,760px);min-height:480px;position:relative;overflow:auto;background-color:#0b0b0b;background-image:radial-gradient(#343434 1px,transparent 1px);background-size:22px 22px}
-#board{position:relative;width:2200px;height:1500px;transform-origin:top left}
-#links{position:absolute;inset:0;width:2200px;height:1500px;pointer-events:none;overflow:visible}
-.evidence-card{position:absolute;width:235px;background:#151515;border:1px solid #444;border-radius:9px;box-shadow:0 8px 25px #0009;overflow:visible}
+#board{position:relative;width:8000px;height:6000px;transform-origin:top left;zoom:1}
+#links{position:absolute;inset:0;width:8000px;height:6000px;pointer-events:none;overflow:visible}
+.evidence-card{width:300px}
+.card-desc{max-height:none;overflow:visible;line-height:1.55;white-space:pre-wrap}
+.card-content{padding:12px 13px}
+.social-meta{display:flex;align-items:center;gap:7px;margin:0 0 8px;color:#ddd;font-size:11px}
+.social-badge{width:30px;height:30px;flex:none;display:grid;place-items:center;border:1px solid #555;border-radius:8px;background:#202020;font-weight:800;font-size:12px;overflow:hidden}.social-badge img{width:17px;height:17px;object-fit:contain;display:block}.social-meta b{font-size:11px}.social-meta span:last-child{overflow-wrap:anywhere;color:#aaa}
+.field .help{line-height:1.45}
+#links{position:absolute;inset:0;width:8000px;height:6000px;pointer-events:none;overflow:visible}
+.evidence-card{position:absolute;width:300px;background:#151515;border:1px solid #444;border-radius:9px;box-shadow:0 8px 25px #0009;overflow:visible}
 .evidence-card.selected{border-color:#eee;box-shadow:0 0 0 1px #eee,0 10px 35px #000}
 .card-top{padding:10px 11px;border-bottom:1px solid #383838;display:flex;gap:8px;align-items:flex-start;cursor:grab}
 .card-top:active{cursor:grabbing}
@@ -71,14 +78,26 @@ select:focus,.field input:focus,.field textarea:focus{border-color:#aaa}
 .icon-btn{background:transparent;border:0;color:#888;padding:3px 5px;border-radius:4px}
 .icon-btn:hover{background:#303030;color:white}
 .card-content{padding:10px 11px}
+.evidence-card.resizing{user-select:none}
+.resize-handle{position:absolute;right:-4px;bottom:-4px;width:19px;height:19px;border:1px solid #777;border-radius:4px;background:#252525;cursor:nwse-resize;z-index:3;display:grid;place-items:center;color:#ddd;font-size:11px;line-height:1;touch-action:none}
+.resize-handle:hover{background:#444;border-color:#eee}
+.evidence-card[style*='height'] .card-content{max-height:calc(100% - 48px);overflow:auto}
 .card-image{width:100%;height:105px;object-fit:cover;border-radius:5px;margin-bottom:8px;background:#080808;border:1px solid #333}
 .card-desc{color:#bbb;font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:85px;overflow:hidden}
 .card-url{display:block;color:#eee;font-size:10px;margin-top:8px;overflow-wrap:anywhere;text-decoration:none}
 .card-url:hover{text-decoration:underline}
 .card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:7px;border-top:1px solid #303030;color:#777;font-size:9px}
 .pin{position:absolute;width:8px;height:8px;border-radius:50%;background:#eee;left:calc(50% - 4px);bottom:-5px;border:1px solid #111}
-.connection{stroke:#ddd;stroke-width:1.7;fill:none;stroke-dasharray:5 4}
-.connection-label{fill:#fff;font-size:11px;paint-order:stroke;stroke:#0b0b0b;stroke-width:4px;stroke-linejoin:round}
+.connection{stroke:#aeb8c4;stroke-width:2.2;fill:none;stroke-linecap:round;opacity:.88;filter:drop-shadow(0 0 3px #ffffff22);transition:stroke .18s,opacity .18s,stroke-width .18s;pointer-events:stroke;cursor:pointer}
+.connection:hover{stroke:#fff;stroke-width:3.5;opacity:1}
+.connection-remove{fill:#292929;stroke:#888;stroke-width:1.2;cursor:pointer;pointer-events:all;transition:fill .15s,stroke .15s}
+.connection-remove:hover{fill:#8f2929;stroke:#ffb0b0}
+.connection-remove-text{fill:#fff;font-size:12px;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none;user-select:none}
+.connection-label-bg{fill:#171717;stroke:#555;stroke-width:1}
+.connection-label{fill:#f4f4f4;font-size:10px;font-weight:600;letter-spacing:.02em;pointer-events:none}
+.connection-dot{fill:#f4f4f4;stroke:#111;stroke-width:2}
+.zoom-readout{min-width:52px;text-align:center;color:#bbb;font-size:11px;font-variant-numeric:tabular-nums}
+.board-tools .btn{padding:7px 10px}
 .empty{position:sticky;top:150px;margin:120px auto;width:min(390px,90%);text-align:center;color:#777;pointer-events:none}
 .empty strong{display:block;color:#ddd;font-size:15px;margin-bottom:5px}
 .empty .empty-icon{font-size:27px;color:#bbb;margin-bottom:9px}
@@ -95,7 +114,7 @@ select:focus,.field input:focus,.field textarea:focus{border-color:#aaa}
 .field input[type=file]{padding:8px;font-size:11px}
 .modal-foot{display:flex;justify-content:space-between;gap:9px;padding:13px 19px;border-top:1px solid #333}
 .modal-foot-right{display:flex;gap:8px}
-.help{font-size:10px;color:#777;margin-top:5px}
+.help{font-size:10px;color:#777;margin-top:5px}.section-caption{font-size:10px;color:#eee;letter-spacing:.13em;text-transform:uppercase;border-bottom:1px solid #333;padding:5px 0 9px;margin:2px 0 12px}.type-fields{grid-column:1/-1}.type-fields .form-grid{gap:0 13px}.type-fields .field{margin-bottom:12px}.structured-details{display:grid;gap:5px;color:#bdbdbd;font-size:10px;line-height:1.5;margin:0 0 9px;overflow-wrap:anywhere}.structured-details b{color:#eee;font-weight:650}.card-desc:empty{display:none}
 .toast{position:fixed;bottom:18px;right:18px;background:#eee;color:#080808;padding:10px 15px;border-radius:7px;z-index:40;box-shadow:var(--shadow);font-size:12px}
 .connect-banner{background:#eee;color:#111;padding:9px 14px;border-radius:7px;font-size:11px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .connect-banner button{background:#111;color:white;border:0;border-radius:5px;padding:5px 9px}
@@ -130,11 +149,11 @@ select:focus,.field input:focus,.field textarea:focus{border-color:#aaa}
    <div id="connectBanner" class="connect-banner hidden"><span><b>Modo conexão ativo.</b> Selecione dois cartões no mural para relacioná-los.</span><button id="stopConnect">Sair do modo</button></div>
    <div class="toolbar">
     <div class="search"><input id="searchInput" placeholder="Pesquisar por nome, tipo ou anotação..."></div>
-    <select id="typeFilter"><option value="">Todos os tipos</option><option value="Pessoa">Pessoa</option><option value="Organização">Organização</option><option value="Website">Website / Domínio</option><option value="Documento">Documento</option><option value="Mídia">Imagem / Mídia</option><option value="Local">Local público</option><option value="Outro">Outro</option></select>
+    <select id="typeFilter"><option value="">Todos os tipos</option><option value="Pessoa">Pessoa</option><option value="Organização">Organização</option><option value="Website">Website / Domínio</option><option value="Documento">Documento</option><option value="Mídia">Imagem / Mídia</option><option value="Local">Local público</option><option value="Conta / Rede social">Conta / Rede social</option><option value="Outro">Outro</option></select>
     <button class="btn" id="connectBtn">⌁ Criar conexão</button>
    </div>
    <div class="board-shell">
-    <div class="board-head"><div><div class="board-head-title">CANVAS DE INVESTIGAÇÃO</div><small>Arraste os cartões para organizar o mural</small></div><div class="board-tools"><button class="btn" id="fitBtn">Centralizar</button></div></div>
+    <div class="board-head"><div><div class="board-head-title">CANVAS DE INVESTIGAÇÃO</div><small>Arraste os cartões · redimensione pela alça · clique em uma linha ou no × para desconectar</small></div><div class="board-tools"><button class="btn" id="zoomOut" title="Diminuir zoom">−</button><span class="zoom-readout" id="zoomReadout">100%</span><button class="btn" id="zoomIn" title="Aumentar zoom">＋</button><button class="btn" id="fitBtn">Centralizar</button></div></div>
     <div class="board-wrap" id="boardWrap"><div id="board"><svg id="links"></svg><div class="empty" id="emptyState"><div class="empty-icon">▤</div><strong>Nenhuma evidência adicionada</strong>Comece adicionando uma fonte, documento ou item de pesquisa.</div></div></div>
    </div>
   </section>
@@ -148,12 +167,42 @@ select:focus,.field input:focus,.field textarea:focus{border-color:#aaa}
   <form id="evidenceForm">
    <div class="modal-body"><input type="hidden" id="itemId">
     <div class="form-grid">
-     <div class="field"><label for="itemType">Tipo de evidência</label><select id="itemType"><option>Pessoa</option><option>Organização</option><option>Website</option><option>Documento</option><option>Mídia</option><option>Local</option><option>Outro</option></select></div>
-     <div class="field"><label for="itemTitle">Nome / título *</label><input id="itemTitle" maxlength="120" placeholder="Ex.: Relatório público" required></div>
-     <div class="field full"><label for="itemUrl">URL da fonte pública</label><input id="itemUrl" type="url" placeholder="https://..."><div class="help">Prefira links para páginas públicas e documentos verificáveis.</div></div>
+     <div class="field"><label for="itemType">Tipo de evidência</label><select id="itemType"><option>Pessoa</option><option>Organização</option><option>Website</option><option>Documento</option><option>Mídia</option><option>Local</option><option>Conta / Rede social</option><option>Outro</option></select></div>
+     <div class="field"><label for="itemTitle">Nome / título *</label><input id="itemTitle" maxlength="160" placeholder="Ex.: Perfil / conta / página" required></div>
+     <div class="field full type-fields hidden" data-for="Conta / Rede social"><div class="form-grid">
+      <div class="field"><label for="socialPlatform">Plataforma / rede social</label><select id="socialPlatform"><option value="">Selecione uma plataforma</option><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>X (Twitter)</option><option>YouTube</option><option>Discord</option><option>Telegram</option><option>Reddit</option><option>Twitch</option><option>LinkedIn</option><option>WhatsApp</option><option>Snapchat</option><option>Threads</option><option>Pinterest</option><option>GitHub</option><option>Bluesky</option><option>Roblox</option><option>Outra</option></select></div>
+      <div class="field"><label for="socialHandle">@usuário / ID público</label><input id="socialHandle" maxlength="160" placeholder="Ex.: @usuario ou Roblox ID"></div>
+     </div></div>
+     <div class="field full type-fields hidden" data-for="Organização"><div class="section-caption">Informações da organização</div><div class="form-grid">
+      <div class="field"><label for="orgName">Nome da organização</label><input id="orgName" placeholder="Nome oficial ou conhecido"></div><div class="field"><label for="orgPlace">Local / sede</label><input id="orgPlace" placeholder="Cidade, endereço ou região"></div>
+      <div class="field"><label for="orgOwner">Dono / responsável</label><input id="orgOwner" placeholder="Pessoa ou entidade responsável"></div><div class="field"><label for="orgMembers">Membros / integrantes</label><textarea id="orgMembers" placeholder="Nomes, funções ou quantidade"></textarea></div>
+      <div class="field full"><label for="orgActivities">O que fazem</label><textarea id="orgActivities" placeholder="Atividades, serviços, objetivos e atuação"></textarea></div>
+     </div></div>
+     <div class="field full type-fields hidden" data-for="Website"><div class="section-caption">Informações do website</div><div class="form-grid">
+      <div class="field"><label for="webDomain">Domínio / endereço</label><input id="webDomain" placeholder="exemplo.com"></div><div class="field"><label for="webOwner">Responsável / proprietário</label><input id="webOwner" placeholder="Empresa, pessoa ou desconhecido"></div>
+      <div class="field"><label for="webPurpose">Finalidade do site</label><input id="webPurpose" placeholder="Portal, loja, fórum, serviço..."></div><div class="field"><label for="webCreated">Data de criação / registro</label><input id="webCreated" placeholder="Se conhecida"></div>
+      <div class="field full"><label for="webInfo">Conteúdo e informações relevantes</label><textarea id="webInfo" placeholder="O que o site publica, oferece ou apresenta"></textarea></div>
+     </div></div>
+     <div class="field full type-fields hidden" data-for="Documento"><div class="section-caption">Informações do documento</div><div class="form-grid">
+      <div class="field"><label for="docKind">Tipo de documento</label><select id="docKind"><option value="">Selecione</option><option>Relatório</option><option>Contrato</option><option>Registro público</option><option>Notícia / artigo</option><option>Planilha</option><option>Comprovante</option><option>Outro</option></select></div><div class="field"><label for="docName">Nome do documento</label><input id="docName" placeholder="Título ou nome do arquivo"></div>
+      <div class="field full"><label for="docContents">O que tem no documento</label><textarea id="docContents" placeholder="Resumo do conteúdo, informações e trechos relevantes"></textarea></div>
+     </div></div>
+     <div class="field full type-fields hidden" data-for="Mídia"><div class="section-caption">Informações da mídia</div><div class="form-grid">
+      <div class="field"><label for="mediaKind">Tipo de mídia</label><select id="mediaKind"><option value="">Selecione</option><option>Foto</option><option>Vídeo</option><option>Áudio</option><option>Captura de tela</option><option>Outro</option></select></div><div class="field"><label for="mediaCreator">Quem registrou / publicou</label><input id="mediaCreator" placeholder="Autor, fotógrafo ou perfil"></div>
+      <div class="field"><label for="mediaPlace">Onde foi registrada</label><input id="mediaPlace" placeholder="Local, evento ou plataforma"></div><div class="field"><label for="mediaDate">Data do registro</label><input id="mediaDate" placeholder="Data ou período, se conhecido"></div>
+      <div class="field full"><label for="mediaContext">O que aparece / contexto</label><textarea id="mediaContext" placeholder="Descreva o conteúdo sem presumir o que não é verificável"></textarea></div>
+     </div></div>
+     <div class="field full type-fields hidden" data-for="Local"><div class="section-caption">Informações do local</div><div class="form-grid">
+      <div class="field full"><label for="placeFound">Onde / como encontrou este local</label><input id="placeFound" placeholder="Fonte, mapa, publicação ou referência"></div><div class="field"><label for="placeLat">Latitude</label><input id="placeLat" placeholder="-19.000000" inputmode="decimal"></div><div class="field"><label for="placeLng">Longitude</label><input id="placeLng" placeholder="-43.000000" inputmode="decimal"></div>
+      <div class="field full"><label for="placeInfo">Informações do local</label><textarea id="placeInfo" placeholder="Descrição, tipo de local e informações confirmadas"></textarea></div><div class="field full"><span class="help">Use as coordenadas copiadas do Google Maps. O link será criado automaticamente ao salvar.</span></div>
+     </div></div>
+     <div class="field full type-fields hidden" data-for="Pessoa"><div class="section-caption">Informações da pessoa</div><div class="form-grid">
+      <div class="field"><label for="personAlias">Nome / apelido</label><input id="personAlias" placeholder="Nome conhecido"></div><div class="field"><label for="personRole">Ocupação / função</label><input id="personRole" placeholder="Se conhecida"></div><div class="field full"><label for="personInfo">Informações relevantes</label><textarea id="personInfo" placeholder="Contexto e fontes públicas relacionadas"></textarea></div>
+     </div></div>
+     <div class="field full"><label for="itemUrl">URL da fonte pública (opcional)</label><input id="itemUrl" type="url" placeholder="https://..."><div class="help">Prefira links para páginas públicas e documentos verificáveis.</div></div>
      <div class="field full"><label for="itemImageUrl">Imagem por URL (opcional)</label><input id="itemImageUrl" type="url" placeholder="https://..."></div>
      <div class="field full"><label for="itemImageFile">Ou carregar imagem</label><input id="itemImageFile" type="file" accept="image/*"><div class="help">Máximo de 3 MB. Imagens ficam incorporadas ao arquivo exportado.</div></div>
-     <div class="field full"><label for="itemNotes">Anotações / contexto</label><textarea id="itemNotes" maxlength="4000" placeholder="Descreva o que a fonte mostra, data de consulta e observações relevantes..."></textarea></div>
+     <div class="field full"><label for="itemNotes">Anotações adicionais (opcional)</label><textarea id="itemNotes" maxlength="4000" placeholder="Descreva o que a fonte mostra, data de consulta e observações relevantes..."></textarea></div>
     </div>
    </div>
    <div class="modal-foot"><button type="button" class="btn danger hidden" id="deleteFromModal">Excluir item</button><div class="modal-foot-right"><button type="button" class="btn" id="cancelModal">Cancelar</button><button type="submit" class="btn primary">Salvar evidência</button></div></div>
@@ -178,26 +227,40 @@ select:focus,.field input:focus,.field textarea:focus{border-color:#aaa}
  const $=id=>document.getElementById(id);
  const board=$('board'), svg=$('links');
  let items=[],relations=[],selectedId=null,connectMode=false,connectPick=[],imageDraft=null,toastTimer;
+  let zoom=1;
  const uid=()=> 's3_'+Math.random().toString(36).slice(2,10);
  const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const getItem=id=>items.find(x=>x.id===id);
- const iconFor=t=>({'Pessoa':'◉','Organização':'▦','Website':'◎','Documento':'▤','Mídia':'▧','Local':'⌖','Outro':'◇'}[t]||'◇');
+ const iconFor=t=>({'Pessoa':'◉','Organização':'▦','Website':'◎','Documento':'▤','Mídia':'▧','Local':'⌖','Conta / Rede social':'＠','Outro':'◇'}[t]||'◇');
+ const platformIcon=p=>({'Instagram':'◎','Facebook':'f','TikTok':'♪','X (Twitter)':'𝕏','YouTube':'▶','Discord':'◈','Telegram':'➤','Reddit':'●','Twitch':'▣','LinkedIn':'in','WhatsApp':'☎','Snapchat':'👻','Threads':'@','Pinterest':'P','GitHub':'⌘','Bluesky':'🦋','Roblox':'R','Outra':'＠'}[p]||'＠');
+ const platformSlug=p=>({'Instagram':'instagram','Facebook':'facebook','TikTok':'tiktok','X (Twitter)':'x','YouTube':'youtube','Discord':'discord','Telegram':'telegram','Reddit':'reddit','Twitch':'twitch','LinkedIn':'linkedin','WhatsApp':'whatsapp','Snapchat':'snapchat','Threads':'threads','Pinterest':'pinterest','GitHub':'github','Bluesky':'bluesky','Roblox':'roblox'}[p]||'');
  function notify(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),2600);}
  function updateStats(){$('countCards').textContent=items.length;$('countLinks').textContent=relations.length;}
+ const detailFields={
+  'Conta / Rede social':['socialPlatform','socialHandle'],'Organização':['orgName','orgPlace','orgOwner','orgMembers','orgActivities'],
+  'Website':['webDomain','webOwner','webPurpose','webCreated','webInfo'],'Documento':['docKind','docName','docContents'],
+  'Mídia':['mediaKind','mediaCreator','mediaPlace','mediaDate','mediaContext'],'Local':['placeFound','placeLat','placeLng','placeInfo'],
+  'Pessoa':['personAlias','personRole','personInfo']
+ };
+ const allDetailIds=[...new Set(Object.values(detailFields).flat())];
+ function syncTypeFields(){const type=$('itemType').value;document.querySelectorAll('.type-fields').forEach(group=>group.classList.toggle('hidden',group.dataset.for!==type));}
+ $('itemType').addEventListener('change',syncTypeFields);
  function openModal(id=null){
-  $('evidenceForm').reset();$('itemId').value='';imageDraft=null;$('itemImageFile').value='';
-  $('modalTitle').textContent=id?'Editar evidência':'Nova evidência';
-  $('deleteFromModal').classList.toggle('hidden',!id);
-  if(id){const x=getItem(id);if(!x)return;$('itemId').value=x.id;$('itemType').value=x.type;$('itemTitle').value=x.title;$('itemUrl').value=x.url||'';$('itemImageUrl').value=x.image&&!x.image.startsWith('data:')?x.image:'';$('itemNotes').value=x.notes||'';imageDraft=x.image?.startsWith('data:')?x.image:null;}
-  $('editModal').classList.remove('hidden');setTimeout(()=>$('itemTitle').focus(),50);
+  $('evidenceForm').reset();$('itemId').value='';imageDraft=null;$('itemImageFile').value='';$('modalTitle').textContent=id?'Editar evidência':'Nova evidência';$('deleteFromModal').classList.toggle('hidden',!id);
+  allDetailIds.forEach(fid=>{if($(fid))$(fid).value='';});
+  if(id){const x=getItem(id);if(!x)return;$('itemId').value=x.id;$('itemType').value=x.type;$('itemTitle').value=x.title;$('itemUrl').value=x.url||'';$('itemImageUrl').value=x.image&&!x.image.startsWith('data:')?x.image:'';$('itemNotes').value=x.notes||'';imageDraft=x.image?.startsWith('data:')?x.image:null;
+   const d=x.details||{};allDetailIds.forEach(fid=>{if($(fid)&&d[fid]!==undefined)$(fid).value=d[fid];});if(x.platform&&!$('socialPlatform').value)$('socialPlatform').value=x.platform;if(x.handle&&!$('socialHandle').value)$('socialHandle').value=x.handle;
+  }
+  syncTypeFields();$('editModal').classList.remove('hidden');setTimeout(()=>$('itemTitle').focus(),50);
  }
  function closeModal(){$('editModal').classList.add('hidden');}
  function addOrUpdate(data){const old=getItem(data.id);if(old)items=items.map(x=>x.id===data.id?{...old,...data}:x);else items.push(data);render();selectedId=data.id;notify(old?'Evidência atualizada.':'Evidência adicionada.');}
  $('evidenceForm').addEventListener('submit',e=>{
-  e.preventDefault();const id=$('itemId').value||uid(),old=getItem(id),file=$('itemImageFile').files[0];
-  const finish=image=>{addOrUpdate({id,type:$('itemType').value,title:$('itemTitle').value.trim(),url:$('itemUrl').value.trim(),image:image||'',notes:$('itemNotes').value.trim(),x:old?.x??(55+(items.length%5)*265),y:old?.y??(55+Math.floor(items.length/5)*235),createdAt:old?.createdAt||new Date().toISOString()});closeModal();};
-  if(file){if(file.size>3*1024*1024){notify('Imagem acima do limite de 3 MB.');return;}const r=new FileReader();r.onload=()=>finish(r.result);r.readAsDataURL(file);}
-  else finish($('itemImageUrl').value.trim()||imageDraft||old?.image||'');
+  e.preventDefault();const id=$('itemId').value||uid(),old=getItem(id),file=$('itemImageFile').files[0],type=$('itemType').value,details={};
+  (detailFields[type]||[]).forEach(fid=>{details[fid]=$(fid)?.value.trim()||'';});let url=$('itemUrl').value.trim();
+  if(type==='Local'&&details.placeLat&&details.placeLng&&!url)url=`https://www.google.com/maps?q=${encodeURIComponent(details.placeLat+','+details.placeLng)}`;
+  const finish=image=>{addOrUpdate({id,type,title:$('itemTitle').value.trim(),platform:type==='Conta / Rede social'?details.socialPlatform||'':'',handle:type==='Conta / Rede social'?details.socialHandle||'':'',details,url,image:image||'',notes:$('itemNotes').value.trim(),x:old?.x??(60+(items.length%20)*350),y:old?.y??(60+Math.floor(items.length/20)*430),createdAt:old?.createdAt||new Date().toISOString()});closeModal();};
+  if(file){if(file.size>3*1024*1024){notify('Imagem acima do limite de 3 MB.');return;}const r=new FileReader();r.onload=()=>finish(r.result);r.readAsDataURL(file);}else finish($('itemImageUrl').value.trim()||imageDraft||old?.image||'');
  });
  function deleteItem(id){if(!confirm('Excluir esta evidência e as conexões associadas?'))return;items=items.filter(x=>x.id!==id);relations=relations.filter(r=>r.from!==id&&r.to!==id);if(selectedId===id)selectedId=null;closeModal();render();notify('Evidência excluída.');}
  $('deleteFromModal').onclick=()=>deleteItem($('itemId').value);
@@ -205,38 +268,90 @@ select:focus,.field input:focus,.field textarea:focus{border-color:#aaa}
  $('closeModal').onclick=$('cancelModal').onclick=closeModal;
  $('editModal').addEventListener('click',e=>{if(e.target===$('editModal'))closeModal();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();$('relationModal').classList.add('hidden');}});
+ function detailLines(x){const d=x.details||{},pairs=[];const add=(label,id)=>{if(d[id])pairs.push(`<div><b>${escapeHTML(label)}:</b> ${escapeHTML(d[id])}</div>`);};
+  if(x.type==='Conta / Rede social'){add('Plataforma','socialPlatform');add('Usuário / ID','socialHandle');}
+  if(x.type==='Organização'){add('Organização','orgName');add('Local / sede','orgPlace');add('Dono / responsável','orgOwner');add('Membros','orgMembers');add('Atuação','orgActivities');}
+  if(x.type==='Website'){add('Domínio','webDomain');add('Responsável','webOwner');add('Finalidade','webPurpose');add('Registro','webCreated');add('Conteúdo','webInfo');}
+  if(x.type==='Documento'){add('Tipo','docKind');add('Nome','docName');add('Conteúdo','docContents');}
+  if(x.type==='Mídia'){add('Tipo de mídia','mediaKind');add('Registrado por','mediaCreator');add('Local / plataforma','mediaPlace');add('Data','mediaDate');add('Contexto','mediaContext');}
+  if(x.type==='Local'){add('Encontrado em','placeFound');add('Latitude','placeLat');add('Longitude','placeLng');add('Informações','placeInfo');if(d.placeLat&&d.placeLng){const mapUrl='https://www.google.com/maps?q='+encodeURIComponent(d.placeLat+','+d.placeLng);pairs.push(`<div><a class="card-url" href="${mapUrl}" target="_blank" rel="noopener noreferrer">↗ Abrir coordenadas no Google Maps</a></div>`);}}
+  if(x.type==='Pessoa'){add('Nome / apelido','personAlias');add('Ocupação','personRole');add('Informações','personInfo');}
+  return pairs.length?`<div class="structured-details">${pairs.join('')}</div>`:'';
+ }
  function render(){
   board.querySelectorAll('.evidence-card').forEach(n=>n.remove());
   const query=$('searchInput').value.toLowerCase(),type=$('typeFilter').value;
-  const visible=items.filter(x=>(!type||x.type===type)&&(!query||[x.title,x.type,x.notes,x.url].join(' ').toLowerCase().includes(query)));
+  const visible=items.filter(x=>(!type||x.type===type)&&(!query||[x.title,x.type,x.notes,x.url,JSON.stringify(x.details||{})].join(' ').toLowerCase().includes(query)));
   $('emptyState').classList.toggle('hidden',items.length>0);
   visible.forEach(x=>{
-   const el=document.createElement('article');el.className='evidence-card'+(selectedId===x.id?' selected':'');el.dataset.id=x.id;el.style.left=x.x+'px';el.style.top=x.y+'px';
+   const el=document.createElement('article');el.className='evidence-card'+(selectedId===x.id?' selected':'');el.dataset.id=x.id;el.style.left=x.x+'px';el.style.top=x.y+'px';el.style.width=(x.w||300)+'px';if(x.h)el.style.height=x.h+'px';
    const img=x.image?`<img class="card-image" src="${escapeHTML(x.image)}" alt="Imagem anexada">`:'';
+   const slug=x.type==='Conta / Rede social'?platformSlug(x.platform):'';
+   const fallbackIcon=escapeHTML(platformIcon(x.platform));
+   const social=x.type==='Conta / Rede social'&&x.platform?`<div class="social-meta"><span class="social-badge">${slug?`<img src="https://cdn.simpleicons.org/${slug}/FFFFFF" alt="" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='${fallbackIcon}'">`:fallbackIcon}</span><b>${escapeHTML(x.platform)}</b>${x.handle?`<span>${escapeHTML(x.handle)}</span>`:''}</div>`:'';
+   const structured=detailLines(x);
    const url=x.url?`<a class="card-url" href="${escapeHTML(x.url)}" target="_blank" rel="noopener noreferrer">↗ Abrir fonte pública</a>`:'';
-   el.innerHTML=`<div class="card-top"><div class="type-icon">${iconFor(x.type)}</div><div class="card-heading"><div class="card-type">${escapeHTML(x.type)}</div><div class="card-title">${escapeHTML(x.title)}</div></div><div class="card-menu"><button class="icon-btn edit" title="Editar">✎</button><button class="icon-btn remove" title="Excluir">×</button></div></div><div class="card-content">${img}<div class="card-desc">${escapeHTML(x.notes||'Sem anotações.')}</div>${url}<div class="card-footer"><span>S3 / EVIDENCE</span><span>ITEM</span></div></div><span class="pin"></span>`;
+   el.innerHTML=`<div class="card-top"><div class="type-icon">${iconFor(x.type)}</div><div class="card-heading"><div class="card-type">${escapeHTML(x.type)}</div><div class="card-title">${escapeHTML(x.title)}</div></div><div class="card-menu"><button class="icon-btn edit" title="Editar">✎</button><button class="icon-btn remove" title="Excluir">×</button></div></div><div class="card-content">${social}${img}${structured}<div class="card-desc">${escapeHTML(x.notes||'')}</div>${url}<div class="card-footer"><span>S3 / EVIDENCE</span><span>ITEM</span></div></div><span class="pin"></span><button class="resize-handle" type="button" title="Arraste para aumentar ou diminuir o cartão" aria-label="Redimensionar cartão">◢</button>`;
    el.querySelector('.edit').onclick=e=>{e.stopPropagation();openModal(x.id);};
    el.querySelector('.remove').onclick=e=>{e.stopPropagation();deleteItem(x.id);};
+   const resizeHandle=el.querySelector('.resize-handle');
+   resizeHandle.addEventListener('pointerdown',e=>{
+    e.preventDefault();e.stopPropagation();
+    const startX=e.clientX,startY=e.clientY,startW=el.offsetWidth,startH=el.offsetHeight;
+    el.classList.add('resizing');resizeHandle.setPointerCapture(e.pointerId);
+    const move=ev=>{
+     const nextW=Math.max(260,Math.min(1200,startW+(ev.clientX-startX)/zoom));
+     const nextH=Math.max(150,Math.min(1400,startH+(ev.clientY-startY)/zoom));
+     x.w=Math.round(nextW);x.h=Math.round(nextH);el.style.width=x.w+'px';el.style.height=x.h+'px';drawRelations();
+    };
+    const finish=()=>{el.classList.remove('resizing');resizeHandle.removeEventListener('pointermove',move);resizeHandle.removeEventListener('pointerup',finish);resizeHandle.removeEventListener('pointercancel',finish);drawRelations();};
+    resizeHandle.addEventListener('pointermove',move);resizeHandle.addEventListener('pointerup',finish);resizeHandle.addEventListener('pointercancel',finish);
+   });
    el.addEventListener('pointerdown',e=>{
     if(e.target.closest('button')||e.target.closest('a'))return;
     if(connectMode)return;
-    if(e.target.closest('.card-top')){const rect=$('boardWrap').getBoundingClientRect();const sx=e.clientX-rect.left+$('boardWrap').scrollLeft,sy=e.clientY-rect.top+$('boardWrap').scrollTop;drag={id:x.id,dx:sx-x.x,dy:sy-x.y};el.setPointerCapture(e.pointerId);}
+    if(e.target.closest('.card-top')){const rect=$('boardWrap').getBoundingClientRect();const sx=($('boardWrap').scrollLeft+e.clientX-rect.left)/zoom,sy=($('boardWrap').scrollTop+e.clientY-rect.top)/zoom;drag={id:x.id,dx:sx-x.x,dy:sy-x.y};el.setPointerCapture(e.pointerId);}
     selectedId=x.id;board.querySelectorAll('.evidence-card').forEach(n=>n.classList.toggle('selected',n.dataset.id===x.id));
    });
-   el.addEventListener('pointermove',e=>{if(!drag||drag.id!==x.id)return;const rect=$('boardWrap').getBoundingClientRect();x.x=Math.max(0,e.clientX-rect.left+$('boardWrap').scrollLeft-drag.dx);x.y=Math.max(0,e.clientY-rect.top+$('boardWrap').scrollTop-drag.dy);el.style.left=x.x+'px';el.style.top=x.y+'px';drawRelations();});
+   el.addEventListener('pointermove',e=>{if(!drag||drag.id!==x.id)return;const rect=$('boardWrap').getBoundingClientRect();x.x=Math.max(0,($('boardWrap').scrollLeft+e.clientX-rect.left)/zoom-drag.dx);x.y=Math.max(0,($('boardWrap').scrollTop+e.clientY-rect.top)/zoom-drag.dy);el.style.left=x.x+'px';el.style.top=x.y+'px';drawRelations();});
    el.addEventListener('pointerup',()=>{if(drag?.id===x.id)drag=null;});
-   el.addEventListener('click',()=>{if(connectMode){if(!connectPick.includes(x.id)&&connectPick.length<2)connectPick.push(x.id);selectedId=x.id;el.classList.add('selected');if(connectPick.length===2)openRelationModal();}});
+   el.addEventListener('click',e=>{if(e.target.closest('.resize-handle'))return;if(connectMode){if(!connectPick.includes(x.id)&&connectPick.length<2)connectPick.push(x.id);selectedId=x.id;el.classList.add('selected');if(connectPick.length===2)openRelationModal();}});
    board.appendChild(el);
   });
   drawRelations();updateStats();
  }
  let drag=null;
  function drawRelations(){
-  svg.innerHTML='';const ns='http://www.w3.org/2000/svg';
-  relations.forEach(r=>{const a=getItem(r.from),b=getItem(r.to);if(!a||!b)return;const x1=a.x+117,y1=a.y+165,x2=b.x+117,y2=b.y+165,mx=(x1+x2)/2,my=(y1+y2)/2;
-   const p=document.createElementNS(ns,'path');p.setAttribute('d',`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`);p.setAttribute('class','connection');svg.appendChild(p);
-   const t=document.createElementNS(ns,'text');t.setAttribute('x',mx);t.setAttribute('y',my-8);t.setAttribute('text-anchor','middle');t.setAttribute('class','connection-label');t.textContent=r.label;svg.appendChild(t);
-  });
+   svg.innerHTML='';svg.setAttribute('width','8000');svg.setAttribute('height','6000');svg.setAttribute('viewBox','0 0 8000 6000');const ns='http://www.w3.org/2000/svg';
+   const defs=document.createElementNS(ns,'defs');
+   const marker=document.createElementNS(ns,'marker');marker.setAttribute('id','connectionArrow');marker.setAttribute('viewBox','0 0 10 10');marker.setAttribute('refX','8');marker.setAttribute('refY','5');marker.setAttribute('markerWidth','6');marker.setAttribute('markerHeight','6');marker.setAttribute('orient','auto-start-reverse');
+   const arrow=document.createElementNS(ns,'path');arrow.setAttribute('d','M 0 0 L 10 5 L 0 10 z');arrow.setAttribute('fill','#cbd2dc');marker.appendChild(arrow);defs.appendChild(marker);svg.appendChild(defs);
+   relations.forEach(r=>{
+    const a=getItem(r.from),b=getItem(r.to);if(!a||!b)return;
+    const ea=[...board.querySelectorAll('.evidence-card')].find(el=>el.dataset.id===a.id),eb=[...board.querySelectorAll('.evidence-card')].find(el=>el.dataset.id===b.id);if(!ea||!eb)return;
+    const aw=ea.offsetWidth,ah=ea.offsetHeight,bw=eb.offsetWidth,bh=eb.offsetHeight;
+    const acx=a.x+aw/2,acy=a.y+ah/2,bcx=b.x+bw/2,bcy=b.y+bh/2;
+    const dx=bcx-acx,dy=bcy-acy;
+    let x1,y1,x2,y2;
+    if(Math.abs(dx)>=Math.abs(dy)){
+      const dir=dx>=0?1:-1;x1=acx+dir*aw/2;y1=acy;x2=bcx-dir*bw/2;y2=bcy;
+    }else{
+      const dir=dy>=0?1:-1;x1=acx;y1=acy+dir*ah/2;x2=bcx;y2=bcy-dir*bh/2;
+    }
+    const bend=Math.max(55,Math.min(190,Math.hypot(x2-x1,y2-y1)*.42));
+    let c1x=x1,c1y=y1,c2x=x2,c2y=y2;
+    if(Math.abs(dx)>=Math.abs(dy)){const dir=dx>=0?1:-1;c1x+=bend*dir;c2x-=bend*dir;}
+    else{const dir=dy>=0?1:-1;c1y+=bend*dir;c2y-=bend*dir;}
+    const disconnect=()=>{if(!confirm('Desconectar estes dois itens? As evidências serão mantidas.'))return;relations=relations.filter(link=>link.id!==r.id);render();notify('Conexão removida.');};
+    const path=document.createElementNS(ns,'path');path.setAttribute('d',`M${x1},${y1} C${c1x},${c1y} ${c2x},${c2y} ${x2},${y2}`);path.setAttribute('class','connection');path.setAttribute('marker-end','url(#connectionArrow)');path.setAttribute('role','button');path.setAttribute('tabindex','0');path.setAttribute('aria-label',`Desconectar: ${a.title} — ${b.title}`);path.appendChild(document.createElementNS(ns,'title')).textContent='Clique para desconectar esta relação';path.addEventListener('click',disconnect);path.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();disconnect();}});svg.appendChild(path);
+    const midT=.5,mt=1-midT,mx=mt**3*x1+3*mt**2*midT*c1x+3*mt*midT**2*c2x+midT**3*x2,my=mt**3*y1+3*mt**2*midT*c1y+3*mt*midT**2*c2y+midT**3*y2;
+    const label=r.label||'relacionado',labelWidth=Math.max(62,Math.min(190,label.length*6.1+18));
+    const bg=document.createElementNS(ns,'rect');bg.setAttribute('x',mx-labelWidth/2);bg.setAttribute('y',my-11);bg.setAttribute('width',labelWidth);bg.setAttribute('height',22);bg.setAttribute('rx',7);bg.setAttribute('class','connection-label-bg');svg.appendChild(bg);
+    const t=document.createElementNS(ns,'text');t.setAttribute('x',mx);t.setAttribute('y',my+3.5);t.setAttribute('text-anchor','middle');t.setAttribute('class','connection-label');t.textContent=label;svg.appendChild(t);
+    const remove=document.createElementNS(ns,'circle');remove.setAttribute('cx',mx+labelWidth/2+10);remove.setAttribute('cy',my);remove.setAttribute('r','8');remove.setAttribute('class','connection-remove');remove.setAttribute('role','button');remove.setAttribute('tabindex','0');remove.setAttribute('aria-label','Desconectar itens');remove.appendChild(document.createElementNS(ns,'title')).textContent='Desconectar estes itens';remove.addEventListener('click',e=>{e.stopPropagation();disconnect();});remove.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();disconnect();}});svg.appendChild(remove);
+    const cross=document.createElementNS(ns,'text');cross.setAttribute('x',mx+labelWidth/2+10);cross.setAttribute('y',my);cross.setAttribute('class','connection-remove-text');cross.textContent='×';svg.appendChild(cross);
+    [[x1,y1],[x2,y2]].forEach(([cx,cy])=>{const dot=document.createElementNS(ns,'circle');dot.setAttribute('cx',cx);dot.setAttribute('cy',cy);dot.setAttribute('r','4');dot.setAttribute('class','connection-dot');svg.appendChild(dot);});
+   });
  }
  function setConnect(on){connectMode=on;connectPick=[];$('connectBanner').classList.toggle('hidden',!on);$('connectBtn').textContent=on?'⌁ Selecione dois cartões':'⌁ Criar conexão';notify(on?'Clique em dois cartões para conectá-los.':'Modo conexão encerrado.');}
  $('connectBtn').onclick=()=>setConnect(!connectMode);$('stopConnect').onclick=()=>setConnect(false);
@@ -249,7 +364,10 @@ select:focus,.field input:focus,.field textarea:focus{border-color:#aaa}
  $('exportBtn').onclick=$('sideSave').onclick=exportData;
  $('importBtn').onclick=$('sideLoad').onclick=()=>$('loadFile').click();
  $('loadFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(d.format!=='s3-evidence'||!Array.isArray(d.items)||!Array.isArray(d.relations))throw Error('Arquivo não reconhecido.');const ids=new Set(d.items.map(x=>x.id));if(!d.items.every(x=>typeof x.id==='string'&&typeof x.title==='string'&&Number.isFinite(x.x)&&Number.isFinite(x.y))||!d.relations.every(r=>ids.has(r.from)&&ids.has(r.to)))throw Error('Estrutura do arquivo inválida.');items=d.items;relations=d.relations;selectedId=null;setConnect(false);render();notify('Investigação importada.');}catch(err){notify('Falha ao importar: '+err.message);}e.target.value='';};reader.readAsText(f);};
- $('fitBtn').onclick=()=>{$('boardWrap').scrollTo({left:0,top:0,behavior:'smooth'});};
+ function setZoom(next,anchorX=null,anchorY=null){const wrap=$('boardWrap');const old=zoom;zoom=Math.max(.25,Math.min(2.5,next));const px=anchorX??wrap.clientWidth/2,py=anchorY??wrap.clientHeight/2;const worldX=(wrap.scrollLeft+px)/old,worldY=(wrap.scrollTop+py)/old;board.style.zoom=zoom;$('zoomReadout').textContent=Math.round(zoom*100)+'%';wrap.scrollLeft=worldX*zoom-px;wrap.scrollTop=worldY*zoom-py;}
+ $('zoomIn').onclick=()=>setZoom(zoom+.1);$('zoomOut').onclick=()=>setZoom(zoom-.1);$('zoomReadout').onclick=()=>setZoom(1);
+ $('boardWrap').addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const r=$('boardWrap').getBoundingClientRect();setZoom(zoom*(e.deltaY<0?1.12:1/1.12),e.clientX-r.left,e.clientY-r.top);},{passive:false});
+ $('fitBtn').onclick=()=>{setZoom(.75,0,0);$('boardWrap').scrollTo({left:0,top:0,behavior:'smooth'});};
  $('navConnections').onclick=()=>{setConnect(true);};
  $('navBoard').onclick=()=>setConnect(false);
  render();
